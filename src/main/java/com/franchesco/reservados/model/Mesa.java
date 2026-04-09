@@ -26,6 +26,14 @@ public class Mesa {
 
     private String descripcion;
 
+    private Integer posX;
+
+    private Integer posY;
+
+    @ManyToOne
+    @JoinColumn(name = "espacio_id")
+    private Espacio espacio;
+
     public enum Zona {
         INTERIOR, TERRAZA, BARRA, PRIVADO
     }

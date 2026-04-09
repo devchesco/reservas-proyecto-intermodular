@@ -17,7 +17,10 @@ public class MesaController {
     private final MesaService mesaService;
 
     @GetMapping
-    public List<Mesa> obtenerTodas() {
+    public List<Mesa> obtenerTodas(@RequestParam(required = false) Long espacioId) {
+        if (espacioId != null) {
+            return mesaService.obtenerPorEspacio(espacioId);
+        }
         return mesaService.obtenerTodas();
     }
 
@@ -38,6 +41,16 @@ public class MesaController {
     @PostMapping
     public Mesa crear(@RequestBody Mesa mesa) {
         return mesaService.crear(mesa);
+    }
+
+    @PutMapping("/{id}/posicion")
+    public ResponseEntity<Mesa> actualizarPosicion(
+            @PathVariable Long id,
+            @RequestBody java.util.Map<String, Integer> body) {
+        return mesaService.obtenerPorId(id)
+                .map(m -> ResponseEntity.ok(
+                        mesaService.actualizarPosicion(id, body.get("posX"), body.get("posY"))))
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}/estado")

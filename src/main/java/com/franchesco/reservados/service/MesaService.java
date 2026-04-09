@@ -18,6 +18,10 @@ public class MesaService {
         return mesaRepository.findAll();
     }
 
+    public List<Mesa> obtenerPorEspacio(Long espacioId) {
+        return mesaRepository.findByEspacioId(espacioId);
+    }
+
     public Optional<Mesa> obtenerPorId(Long id) {
         return mesaRepository.findById(id);
     }
@@ -50,6 +54,14 @@ public class MesaService {
         }
 
         mesa.setEstado(nuevoEstado);
+        return mesaRepository.save(mesa);
+    }
+
+    public Mesa actualizarPosicion(Long id, Integer posX, Integer posY) {
+        Mesa mesa = mesaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Mesa no encontrada"));
+        mesa.setPosX(posX);
+        mesa.setPosY(posY);
         return mesaRepository.save(mesa);
     }
 

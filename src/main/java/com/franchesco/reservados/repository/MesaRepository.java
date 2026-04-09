@@ -14,4 +14,8 @@ public interface MesaRepository extends JpaRepository<Mesa, Long> {
     List<Mesa> findByZona(Mesa.Zona zona);
 
     List<Mesa> findByZonaAndCapacidadGreaterThanEqual(Mesa.Zona zona, Integer capacidad);
+
+    List<Mesa> findByEspacioId(Long espacioId);
+
+    boolean existsByEspacioId(Long espacioId);
 }
