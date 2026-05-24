@@ -1,33 +1,36 @@
+/*
+ * Servicio compartido de API.
+ * Centraliza llamadas HTTP, token JWT y manejo comun de errores para todo el frontend.
+ */
 import axios from 'axios';
+import { getErrorMessage } from '../utils/errorHandler';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8082',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8082',
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Interceptor de request — preparado para auth
-// Cuando se implemente login, leer el token aquí y añadirlo
 api.interceptors.request.use((config) => {
-  const token = null; // TODO: leer de AuthContext o localStorage
+  // Todas las pantallas reutilizan esta insercion automatica del token.
+  const token = localStorage.getItem('token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
 
-// Interceptor de response — manejo de errores centralizado
-// Los hooks reciben solo datos limpios o un string de error, nunca AxiosError
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const mensaje =
-      error.response?.data?.message ||
-      error.response?.data ||
-      error.message ||
-      'Error desconocido';
-    return Promise.reject(typeof mensaje === 'string' ? mensaje : JSON.stringify(mensaje));
+    if (error.response?.status === 401) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      // Evento personalizado para que AuthContext navegue sin romper el SPA.
+      window.dispatchEvent(new Event('session:expired'));
+    }
+    return Promise.reject(getErrorMessage(error));
   }
 );
 

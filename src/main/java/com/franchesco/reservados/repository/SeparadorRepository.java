@@ -1,3 +1,7 @@
+/*
+ * Repository de separadores del mapa.
+ * Mantiene la misma separacion por capas que el resto del backend.
+ */
 package com.franchesco.reservados.repository;
 
 import com.franchesco.reservados.model.Separador;

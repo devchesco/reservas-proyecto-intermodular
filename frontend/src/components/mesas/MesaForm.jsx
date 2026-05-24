@@ -1,3 +1,7 @@
+/*
+ * Formulario de mesas.
+ * Recoge datos basicos y delega la persistencia real a la funcion crearMesa recibida por props.
+ */
 import { useState } from 'react';
 import { colors } from '../../styles/theme';
 
@@ -11,6 +15,7 @@ const FORM_INICIAL = {
 };
 
 function MesaForm({ crearMesa, onSuccess }) {
+  // Estado local del formulario antes de construir el payload final.
   const [form, setForm] = useState(FORM_INICIAL);
   const [errores, setErrores] = useState({});
   const [enviando, setEnviando] = useState(false);
@@ -20,12 +25,14 @@ function MesaForm({ crearMesa, onSuccess }) {
   // BUG-02: validación client-side antes de cualquier llamada HTTP
   const validar = () => {
     const e = {};
+    // El numero identifica a la mesa en interfaz y operativa, por eso se exige entero positivo.
     if (!form.numero || String(form.numero).trim() === '') {
       e.numero = 'Este campo es obligatorio';
     } else if (!Number.isInteger(Number(form.numero)) || Number(form.numero) < 1) {
       e.numero = 'Debe ser un número entero mayor que 0';
     }
     if (!form.capacidad || String(form.capacidad).trim() === '') {
+      // La capacidad es clave para disponibilidad y asignacion de reservas.
       e.capacidad = 'Este campo es obligatorio';
     } else if (!Number.isInteger(Number(form.capacidad)) || Number(form.capacidad) < 1) {
       e.capacidad = 'Debe ser un número entero mayor que 0';
@@ -35,6 +42,7 @@ function MesaForm({ crearMesa, onSuccess }) {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    // Se actualiza solo la propiedad cambiada y se limpia su error si existia.
     setForm({ ...form, [name]: value });
     if (errores[name]) setErrores({ ...errores, [name]: undefined });
   };
@@ -48,6 +56,7 @@ function MesaForm({ crearMesa, onSuccess }) {
     }
     setEnviando(true);
     setErrorApi(null);
+    // La persistencia real queda en la prop crearMesa para no acoplar el formulario a una pagina concreta.
     crearMesa(form)
       .then(() => {
         setForm(FORM_INICIAL);
@@ -55,7 +64,14 @@ function MesaForm({ crearMesa, onSuccess }) {
         setTimeout(() => setExito(false), 3000);
         onSuccess?.();
       })
-      .catch((msg) => setErrorApi(msg))
+      .catch((msg) => {
+        // BUG-005: error de número duplicado se muestra bajo el campo Número, no como error genérico
+        if (typeof msg === 'string' && msg.includes('ese número')) {
+          setErrores(prev => ({ ...prev, numero: msg }));
+        } else {
+          setErrorApi(msg);
+        }
+      })
       .finally(() => setEnviando(false));
   };
 
@@ -98,6 +114,7 @@ function Campo({ label, name, type = 'text', value, onChange, error, min }) {
         min={min}
         style={{ ...s.input, ...(error ? { borderColor: colors.error } : {}) }}
       />
+      {/* Cada Campo decide por si mismo si debe pintar un mensaje de error */}
       {error && <span style={s.errorMsg}>{error}</span>}
     </div>
   );

@@ -1,5 +1,11 @@
+/*
+ * Service de usuarios y autenticacion.
+ * Encapsula registro, login, hash de contrasenas y generacion de token JWT.
+ */
 package com.franchesco.reservados.service;
 
+import com.franchesco.reservados.config.JwtUtil;
+import com.franchesco.reservados.dto.LoginResponse;
 import com.franchesco.reservados.model.Usuario;
 import com.franchesco.reservados.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,17 +21,21 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
     public Usuario registrar(Usuario usuario) {
         if (usuarioRepository.existsByEmail(usuario.getEmail())) {
             throw new RuntimeException("Ya existe un usuario con ese email");
         }
-        usuario.setRol(Usuario.Rol.CLIENTE);
+        // Decision de producto actual: Reservados no distingue clientes finales
+        // dentro del panel interno; todo usuario registrado actua como encargado.
+        // Se conserva el enum CLIENTE para una posible evolucion futura.
+        usuario.setRol(Usuario.Rol.ADMIN);
         usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         return usuarioRepository.save(usuario);
     }
 
-    public Usuario login(String email, String password) {
+    public LoginResponse login(String email, String password) {
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("No existe un usuario con ese email"));
 
@@ -33,8 +43,16 @@ public class UsuarioService {
             throw new RuntimeException("Contraseña incorrecta");
         }
 
-        usuario.setPassword(null);
-        return usuario;
+        if (usuario.getRol() != Usuario.Rol.ADMIN) {
+            // Usuarios creados antes de esta decision pueden seguir en BD como CLIENTE.
+            // Al iniciar sesion se normalizan a ADMIN para que el JWT y el frontend
+            // permitan gestionar mesas, reservas, espacios y mapa visual.
+            usuario.setRol(Usuario.Rol.ADMIN);
+            usuario = usuarioRepository.save(usuario);
+        }
+
+        String token = jwtUtil.generarToken(usuario);
+        return LoginResponse.of(token, usuario);
     }
 
     public List<Usuario> obtenerTodos() {

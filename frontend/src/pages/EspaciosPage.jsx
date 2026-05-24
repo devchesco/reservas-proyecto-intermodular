@@ -1,3 +1,7 @@
+/*
+ * Pagina React para gestionar espacios del restaurante.
+ * Coordina useEspacios y el formulario de espacio para crear, editar y desactivar.
+ */
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useEspacios from '../hooks/useEspacios';
@@ -5,16 +9,19 @@ import EspacioForm from '../components/espacios/EspacioForm';
 import { colors } from '../styles/theme';
 
 function EspaciosPage() {
+  // Este hook concentra toda la logica de datos de la pantalla.
   const { espacios, loading, error, crearEspacio, actualizarEspacio, desactivarEspacio } = useEspacios();
   const [editando, setEditando] = useState(null); // null | espacio
   const [mostrarForm, setMostrarForm] = useState(false);
   const navigate = useNavigate();
 
   const handleCrear = (datos) => {
+    // Si la creacion va bien, se cierra el panel del formulario.
     return crearEspacio(datos).then(() => setMostrarForm(false));
   };
 
   const handleActualizar = (datos) => {
+    // editando guarda el espacio actual y aporta el id necesario para actualizar.
     return actualizarEspacio(editando.id, datos).then(() => setEditando(null));
   };
 
@@ -42,10 +49,13 @@ function EspaciosPage() {
       {error && <p style={s.error}>{error}</p>}
 
       {loading ? (
+        // Estado visual 1: aun se estan cargando los espacios.
         <p style={s.muted}>Cargando espacios...</p>
       ) : espacios.length === 0 ? (
+        // Estado visual 2: la carga termino pero no hay datos.
         <p style={s.muted}>No hay espacios activos. Crea uno para empezar.</p>
       ) : (
+        // Estado visual 3: hay datos y se muestran como tarjetas.
         <div style={s.grid}>
           {espacios.map((esp) => (
             <div key={esp.id} style={s.card}>

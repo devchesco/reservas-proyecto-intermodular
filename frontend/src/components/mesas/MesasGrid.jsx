@@ -1,14 +1,13 @@
+/*
+ * Componente de presentacion para mostrar varias mesas en rejilla.
+ * Delega el render de cada item a MesaCard.
+ */
 import MesaCard from './MesaCard';
+import { colors } from '../../styles/theme';
 
-// Cuando se implemente el mapa drag & drop:
-// 1. npm install @dnd-kit/core @dnd-kit/sortable
-// 2. Envolver en <DndContext onDragEnd={handleDragEnd}>
-//                  <SortableContext items={mesas.map(m => m.id)}>
-// 3. Convertir MesaCard en un item sortable con useSortable()
-//    y pasar listeners, attributes, setNodeRef, style como props
 function MesasGrid({ mesas, onCambiarEstado }) {
   if (mesas.length === 0) {
-    return <p style={{ color: '#a6adc8', fontSize: '14px' }}>No hay mesas registradas.</p>;
+    return <p style={{ color: colors.textMuted, fontSize: '14px' }}>No hay mesas registradas.</p>;
   }
 
   return (

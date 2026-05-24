@@ -1,3 +1,7 @@
+/*
+ * Protector de rutas.
+ * Si no hay sesion valida, redirige al login antes de renderizar la pagina solicitada.
+ */
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 

@@ -1,3 +1,7 @@
+/*
+ * Repository de usuarios.
+ * Se usa sobre todo en registro y autenticacion para buscar por email y validar unicidad.
+ */
 package com.franchesco.reservados.repository;
 
 import com.franchesco.reservados.model.Usuario;

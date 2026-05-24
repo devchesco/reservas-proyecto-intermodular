@@ -1,3 +1,7 @@
+/*
+ * Tarjeta individual de una mesa.
+ * Muestra informacion basica y permite cambiar estado desde la UI.
+ */
 import { colors } from '../../styles/theme';
 
 const ESTADOS = ['LIBRE', 'OCUPADA', 'RESERVADA', 'FUERA_DE_SERVICIO'];
@@ -16,6 +20,7 @@ function MesaCard({ mesa, onCambiarEstado, listeners, attributes, setNodeRef, st
   return (
     <div ref={setNodeRef} style={{ ...s.card, ...style }} {...attributes}>
       <div style={s.header}>
+        {/* listeners se aplican al nombre para que, si existe drag, se arrastre desde esa zona */}
         <span style={s.numero} {...listeners}>Mesa {mesa.numero}</span>
         <span style={{ ...s.badge, background: BADGE_COLOR[mesa.estado] }}>
           {mesa.estado}
@@ -28,6 +33,7 @@ function MesaCard({ mesa, onCambiarEstado, listeners, attributes, setNodeRef, st
         <label style={s.label}>Cambiar estado</label>
         <select
           value={mesa.estado}
+          // El cambio de estado se delega al padre, que normalmente terminara llamando al backend.
           onChange={(e) => onCambiarEstado(mesa.id, e.target.value)}
           style={s.select}
         >

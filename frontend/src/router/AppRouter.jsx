@@ -1,27 +1,33 @@
+/*
+ * Router principal del frontend.
+ * Decide que pagina se muestra segun la URL y que rutas requieren sesion.
+ */
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ReservasPage from '../pages/ReservasPage';
 import MesasPage from '../pages/MesasPage';
 import EspaciosPage from '../pages/EspaciosPage';
-// import ProtectedRoute from './ProtectedRoute';
+import LoginPage from '../pages/LoginPage';
+import RegistroPage from '../pages/RegistroPage';
+import ReservaPublicaPage from '../pages/ReservaPublicaPage';
+import ProtectedRoute from './ProtectedRoute';
 
 function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/reservas" replace />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/registro" element={<RegistroPage />} />
+      <Route path="/reservar/publica" element={<ReservaPublicaPage />} />
+      {/* BUG-003: alias de ruta pública sin ProtectedRoute */}
+      <Route path="/reserva-publica" element={<ReservaPublicaPage />} />
 
-      {/* Rutas públicas hoy — para protegerlas cuando haya auth:
-          1. Descomentar el import de ProtectedRoute
-          2. Envolver las rutas:
-             <Route element={<ProtectedRoute />}>
-               <Route path="/reservas" element={<ReservasPage />} />
-               <Route path="/mesas" element={<MesasPage />} />
-             </Route>
-      */}
-      <Route path="/reservas" element={<ReservasPage />} />
-      <Route path="/mesas" element={<MesasPage />} />
-      <Route path="/espacios" element={<EspaciosPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<Navigate to="/reservas" replace />} />
+        <Route path="/reservas" element={<ReservasPage />} />
+        <Route path="/mesas" element={<MesasPage />} />
+        <Route path="/espacios" element={<EspaciosPage />} />
+      </Route>
 
-      <Route path="/login" element={<p style={{ padding: '24px' }}>Login próximamente.</p>} />
+      <Route path="*" element={<Navigate to="/reservas" replace />} />
     </Routes>
   );
 }

@@ -1,3 +1,7 @@
+/*
+ * Selector simple entre vistas Lista, Mapa y Mixta.
+ * No tiene logica de negocio; solo emite el cambio al componente padre.
+ */
 import { colors } from '../../styles/theme';
 
 const VISTAS = ['Lista', 'Mapa', 'Mixta'];

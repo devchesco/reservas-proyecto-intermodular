@@ -1,3 +1,7 @@
+/*
+ * Panel alternativo de detalle de mesa.
+ * Resume informacion y permite cambiar el estado operativo desde la interfaz.
+ */
 import { colors } from '../../styles/theme';
 
 const ESTADOS = ['LIBRE', 'OCUPADA', 'RESERVADA', 'FUERA_DE_SERVICIO'];

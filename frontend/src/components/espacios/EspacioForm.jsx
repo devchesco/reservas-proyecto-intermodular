@@ -1,7 +1,12 @@
+/*
+ * Formulario reutilizable de espacios.
+ * Sirve tanto para crear como para editar porque recibe un espacio opcional.
+ */
 import { useState, useEffect } from 'react';
 import { colors } from '../../styles/theme';
 
 function EspacioForm({ espacio = null, onSuccess }) {
+  // Estos estados representan el borrador del formulario y no el objeto persistido final.
   const [nombre, setNombre] = useState('');
   const [descripcion, setDescripcion] = useState('');
   const [capacidadTotal, setCapacidadTotal] = useState('');
@@ -10,6 +15,7 @@ function EspacioForm({ espacio = null, onSuccess }) {
 
   useEffect(() => {
     if (espacio) {
+      // Si llega un espacio por props, el formulario cambia a modo edicion y precarga valores.
       setNombre(espacio.nombre || '');
       setDescripcion(espacio.descripcion || '');
       setCapacidadTotal(espacio.capacidadTotal != null ? String(espacio.capacidadTotal) : '');
@@ -26,14 +32,17 @@ function EspacioForm({ espacio = null, onSuccess }) {
     setSubmitting(true);
 
     const datos = {
+      // Se normaliza la entrada para no guardar cadenas vacias como si fueran datos reales.
       nombre: nombre.trim(),
       descripcion: descripcion.trim() || null,
       capacidadTotal: capacidadTotal !== '' ? Number(capacidadTotal) : null,
     };
 
+    // La operacion concreta depende del padre: crear o actualizar.
     onSuccess(datos).finally(() => setSubmitting(false));
   };
 
+  // Esta bandera simplifica textos de la UI sin duplicar componentes.
   const esEdicion = espacio != null;
 
   return (

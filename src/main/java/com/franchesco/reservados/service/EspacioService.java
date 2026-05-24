@@ -1,3 +1,8 @@
+/*
+ * Service del backend para espacios.
+ * La capa service contiene reglas de negocio y coordinacion entre repositorios.
+ * Aqui no se manejan detalles HTTP; eso queda en el controller.
+ */
 package com.franchesco.reservados.service;
 
 import com.franchesco.reservados.model.Espacio;
@@ -29,6 +34,7 @@ public class EspacioService {
     }
 
     public Espacio crear(Espacio espacio) {
+        // Un espacio nuevo se marca activo por defecto para aparecer en el sistema.
         espacio.setActivo(true);
         return espacioRepository.save(espacio);
     }

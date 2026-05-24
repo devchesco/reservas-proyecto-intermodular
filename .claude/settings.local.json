@@ -1,4 +1,13 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(New-Item *)",
+      "Bash(./mvnw spring-boot:run)",
+      "Bash(sc query *)",
+      "Bash(net start *)"
+    ]
+  },
   "enabledPlugins": {
     "agent-skills@addy-agent-skills": true
   }

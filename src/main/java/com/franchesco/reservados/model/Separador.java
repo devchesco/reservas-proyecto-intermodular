@@ -1,3 +1,7 @@
+/*
+ * Entidad del backend para elementos visuales del mapa.
+ * No representa una reserva ni una mesa, sino divisiones del plano.
+ */
 package com.franchesco.reservados.model;
 
 import jakarta.persistence.*;
@@ -24,6 +28,7 @@ public class Separador {
     @Column(nullable = false)
     private Integer longitud = 1;
 
+    // Todo separador pertenece a un espacio concreto.
     @ManyToOne
     @JoinColumn(name = "espacio_id", nullable = false)
     private Espacio espacio;

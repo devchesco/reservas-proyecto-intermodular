@@ -2,7 +2,7 @@
 
 ## Fase 1 — Security
 
-- [ ] **T1** Crear `config/SecurityConfig.java`
+- [x] **T1** Crear `config/SecurityConfig.java`
   - CSRF off, permitAll, @Bean BCryptPasswordEncoder
   - ✅ Verificar: `curl http://localhost:8082/api/reservas` → 200
 
@@ -10,14 +10,14 @@
 
 ## Fase 2 — Mesa
 
-- [ ] **T2** Modificar `repository/MesaRepository.java`
+- [x] **T2** Modificar `repository/MesaRepository.java`
   - Añadir `findByZona` y `findByZonaAndCapacidadGreaterThanEqual`
 
-- [ ] **T3** Crear `service/MesaService.java`
+- [x] **T3** Crear `service/MesaService.java`
   - 6 métodos según spec
   - Regla: bloquear RESERVADA si mesa ya está OCUPADA o RESERVADA
 
-- [ ] **T4** Crear `controller/MesaController.java`
+- [x] **T4** Crear `controller/MesaController.java`
   - 6 endpoints en `/api/mesas`
 
 - [ ] **✅ CHECKPOINT Mesa**
@@ -33,12 +33,12 @@
 
 ## Fase 3 — Usuario
 
-- [ ] **T5** Crear `service/UsuarioService.java`
+- [x] **T5** Crear `service/UsuarioService.java`
   - 5 métodos según spec
   - BCrypt para hashear y verificar
   - Limpiar password antes de retornar
 
-- [ ] **T6** Crear `controller/UsuarioController.java`
+- [x] **T6** Crear `controller/UsuarioController.java`
   - 5 endpoints en `/api/usuarios`
   - Login recibe `Map<String, String>`
 
